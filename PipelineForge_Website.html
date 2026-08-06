@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PipelineForge — Predictable Pipeline for SaaS Founders & Consultants</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+Pro:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --navy-deep: #0d1128;
+    --navy: #131a3d;
+    --navy-light: #1a2350;
+    --gold: #d4a24e;
+    --gold-soft: rgba(212,162,78,0.12);
+    --cream: #f5f6fa;
+    --muted: rgba(245,246,250,0.6);
+    --muted-dim: rgba(245,246,250,0.4);
+    --border: rgba(255,255,255,0.1);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--navy-deep);
+    color: var(--cream);
+    line-height: 1.6;
+  }
+
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 32px; }
+
+  h1, h2, h3 { font-family: 'Source Serif Pro', serif; font-weight: 700; letter-spacing: -0.3px; }
+
+  a { color: inherit; }
+
+  /* NAV */
+  nav {
+    position: sticky; top:0; z-index: 50;
+    background: rgba(13,17,40,0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav .wrap { display:flex; align-items:center; justify-content:space-between; height:76px; }
+  .logo { font-family:'Source Serif Pro',serif; font-weight:700; font-size:22px; letter-spacing:0.5px; }
+  .logo span { color: var(--gold); }
+  .nav-links { display:flex; gap:36px; font-size:14px; font-weight:500; color: var(--muted); }
+  .nav-links a:hover { color: var(--cream); }
+  .nav-cta {
+    background: var(--gold); color: var(--navy-deep); padding:10px 22px;
+    border-radius:6px; font-weight:700; font-size:14px; text-decoration:none;
+  }
+
+  /* HERO */
+  .hero { padding: 110px 0 90px; position: relative; overflow:hidden; }
+  .hero::before {
+    content:''; position:absolute; top:-200px; right:-200px; width:600px; height:600px;
+    background: radial-gradient(circle, rgba(212,162,78,0.08) 0%, transparent 70%);
+  }
+  .eyebrow {
+    display:inline-block; color: var(--gold); font-size:13px; font-weight:700;
+    letter-spacing:2.5px; text-transform:uppercase; margin-bottom:22px;
+    border: 1px solid rgba(212,162,78,0.3); padding:6px 14px; border-radius:20px;
+  }
+  .hero h1 { font-size:56px; line-height:1.15; max-width:820px; margin-bottom:24px; }
+  .hero h1 .accent { color: var(--gold); }
+  .hero p.sub { font-size:19px; color: var(--muted); max-width:640px; margin-bottom:40px; }
+  .hero-ctas { display:flex; gap:16px; margin-bottom:56px; flex-wrap:wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--navy-deep); padding:15px 30px; border-radius:6px;
+    font-weight:700; font-size:15px; text-decoration:none; display:inline-block;
+  }
+  .btn-secondary {
+    border:1px solid var(--border); color: var(--cream); padding:15px 30px; border-radius:6px;
+    font-weight:600; font-size:15px; text-decoration:none; display:inline-block;
+  }
+  .hero-stats { display:flex; gap:56px; flex-wrap:wrap; }
+  .hero-stat .num { font-family:'Source Serif Pro',serif; font-size:38px; font-weight:700; color: var(--gold); }
+  .hero-stat .label { font-size:13px; color: var(--muted-dim); margin-top:4px; }
+
+  section { padding: 90px 0; border-top: 1px solid var(--border); }
+  .section-tag { color: var(--gold); font-size:13px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:14px; }
+  .section-title { font-size:36px; max-width:680px; margin-bottom:18px; }
+  .section-sub { color: var(--muted); font-size:17px; max-width:620px; margin-bottom:56px; }
+
+  /* DIFFERENTIATION TABLE */
+  .diff-table { width:100%; border-collapse:collapse; }
+  .diff-table th, .diff-table td { padding:18px 20px; text-align:left; border-bottom:1px solid var(--border); font-size:15px; }
+  .diff-table th { color: var(--muted-dim); font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:1px; }
+  .diff-table td:first-child, .diff-table th:first-child { color: var(--cream); font-weight:600; width:26%; }
+  .diff-table .col-us { background: var(--gold-soft); }
+  .diff-table th.col-us { color: var(--gold); }
+  .check { color:#7ed99a; font-weight:700; }
+  .cross { color: rgba(245,246,250,0.3); }
+
+  /* PAIN POINTS */
+  .pain-list { display:flex; flex-direction:column; gap:20px; }
+  .pain-card {
+    background: var(--navy); border:1px solid var(--border); border-radius:12px;
+    padding:32px; display:grid; grid-template-columns:64px 1fr 180px; gap:28px; align-items:start;
+  }
+  .pain-rank {
+    font-family:'Source Serif Pro',serif; font-size:34px; font-weight:700; color: var(--gold); opacity:0.5;
+  }
+  .pain-problem { color: var(--muted); font-size:14px; margin-bottom:8px; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; }
+  .pain-title { font-size:20px; font-weight:700; margin-bottom:10px; font-family:'Inter',sans-serif; }
+  .pain-solve { color: var(--muted); font-size:15px; }
+  .pain-speed { text-align:right; }
+  .speed-badge {
+    display:inline-block; padding:6px 14px; border-radius:20px; font-size:12px; font-weight:700;
+    letter-spacing:0.5px; text-transform:uppercase; margin-bottom:8px;
+  }
+  .speed-fast { background: rgba(126,217,154,0.15); color:#7ed99a; }
+  .speed-medium { background: rgba(212,162,78,0.15); color: var(--gold); }
+  .speed-slow { background: rgba(245,246,250,0.1); color: var(--muted); }
+  .speed-time { color: var(--muted-dim); font-size:13px; }
+
+  /* FLOW METHOD */
+  .flow-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+  .flow-card { background: var(--navy); border:1px solid var(--border); border-radius:12px; padding:30px 26px; }
+  .flow-letter { font-family:'Source Serif Pro',serif; font-size:44px; color: var(--gold); font-weight:700; margin-bottom:18px; }
+  .flow-name { font-size:18px; font-weight:700; margin-bottom:10px; }
+  .flow-desc { color: var(--muted); font-size:14px; }
+
+  /* GUARANTEE */
+  .guarantee-box {
+    background: linear-gradient(135deg, var(--navy-light), var(--navy));
+    border:1px solid rgba(212,162,78,0.3); border-radius:16px; padding:52px;
+    display:grid; grid-template-columns:1fr 320px; gap:40px; align-items:center;
+  }
+  .guarantee-box h3 { font-size:30px; margin-bottom:16px; }
+  .guarantee-box p { color: var(--muted); font-size:16px; }
+  .guarantee-num { text-align:center; }
+  .guarantee-num .big { font-family:'Source Serif Pro',serif; font-size:64px; color: var(--gold); font-weight:700; line-height:1; }
+  .guarantee-num .cap { font-size:13px; color: var(--muted-dim); margin-top:10px; letter-spacing:1px; text-transform:uppercase; }
+
+  /* TRUST ROW */
+  .trust-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .trust-card { border:1px solid var(--border); border-radius:12px; padding:28px; }
+  .trust-icon { width:40px; height:40px; margin-bottom:16px; }
+  .trust-title { font-weight:700; font-size:16px; margin-bottom:8px; }
+  .trust-desc { color: var(--muted); font-size:14px; }
+
+  .founding-note {
+    margin-top:40px; padding:24px 28px; border-left:3px solid var(--gold); background: var(--gold-soft);
+    border-radius:0 8px 8px 0; font-size:15px; color: var(--muted);
+  }
+  .founding-note strong { color: var(--cream); }
+
+  /* FINAL CTA */
+  .final-cta { text-align:center; padding:100px 0; }
+  .final-cta h2 { font-size:40px; max-width:680px; margin:0 auto 20px; }
+  .final-cta p { color: var(--muted); font-size:17px; margin-bottom:36px; }
+
+  footer { border-top:1px solid var(--border); padding:40px 0; text-align:center; color: var(--muted-dim); font-size:13px; }
+
+  @media (max-width: 860px) {
+    .hero h1 { font-size:38px; }
+    .diff-table { font-size:13px; }
+    .diff-table th, .diff-table td { padding:12px 10px; }
+    .pain-card { grid-template-columns:1fr; }
+    .pain-speed { text-align:left; }
+    .flow-grid { grid-template-columns:1fr 1fr; }
+    .guarantee-box { grid-template-columns:1fr; padding:32px; }
+    .trust-grid { grid-template-columns:1fr; }
+    .hero-stats { gap:32px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">Pipeline<span>Forge</span></div>
+    <div class="nav-links">
+      <a href="#different">Why Different</a>
+      <a href="#problems">Problems We Solve</a>
+      <a href="#method">FLOW Method</a>
+      <a href="#guarantee">Guarantee</a>
+    </div>
+    <a href="#contact" class="nav-cta">Book a Call</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">For SaaS Founders &amp; Independent Consultants</div>
+    <h1>A predictable pipeline of booked sales calls — <span class="accent">without the guesswork.</span></h1>
+    <p class="sub">PipelineForge is a done-for-you outbound and copy system that turns cold leads into booked sales calls for pre-seed to Series A SaaS founders and boutique consultants who don't have a growth team — and don't have time to become one.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">Book a Free Pipeline Audit</a>
+      <a href="#method" class="btn-secondary">See How It Works</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">5–8</div><div class="label">Extra calls booked / month</div></div>
+      <div class="hero-stat"><div class="num">30</div><div class="label">Days to first results</div></div>
+      <div class="hero-stat"><div class="num">95%</div><div class="label">AI-run, 5% human oversight</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="different">
+  <div class="wrap">
+    <div class="section-tag">Why PipelineForge</div>
+    <h2 class="section-title">Built for founders agencies won't take, and DIY tools can't fix.</h2>
+    <p class="section-sub">Most options force a trade-off: agencies want budgets and headcount you don't have yet, and generic AI tools spit out templates with no strategy behind them. PipelineForge sits in the gap.</p>
+
+    <table class="diff-table">
+      <thead>
+        <tr>
+          <th>What matters</th>
+          <th class="col-us">PipelineForge</th>
+          <th>Traditional Agency</th>
+          <th>DIY / Generic AI Tools</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Minimum budget to start</td>
+          <td class="col-us"><span class="check">✓</span> Founder-stage pricing</td>
+          <td>Usually $5K+/mo retainer</td>
+          <td>Low, but no strategy</td>
+        </tr>
+        <tr>
+          <td>Time to first results</td>
+          <td class="col-us"><span class="check">✓</span> 30 days</td>
+          <td>Often 60–90 day ramp-up</td>
+          <td>Unclear, self-managed</td>
+        </tr>
+        <tr>
+          <td>Built for early-stage (no SDR/growth team)</td>
+          <td class="col-us"><span class="check">✓</span> Core focus</td>
+          <td><span class="cross">✗</span> Prefers established teams</td>
+          <td><span class="cross">✗</span> Assumes you run it yourself</td>
+        </tr>
+        <tr>
+          <td>Outcome guarantee</td>
+          <td class="col-us"><span class="check">✓</span> 5–8 calls or we keep working free</td>
+          <td>Rarely offered</td>
+          <td><span class="cross">✗</span> None</td>
+        </tr>
+        <tr>
+          <td>Personal oversight on your account</td>
+          <td class="col-us"><span class="check">✓</span> Direct, not junior-staffed</td>
+          <td>Often handed to junior account managers</td>
+          <td><span class="cross">✗</span> None — you're on your own</td>
+        </tr>
+        <tr>
+          <td>Cost structure</td>
+          <td class="col-us"><span class="check">✓</span> Lean, AI-run overhead</td>
+          <td>High overhead, passed to you</td>
+          <td>Cheap, but time cost is high</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="problems">
+  <div class="wrap">
+    <div class="section-tag">Problems We Solve</div>
+    <h2 class="section-title">Ranked by how fast each one gets fixed.</h2>
+    <p class="section-sub">Some pipeline problems are quick wins. Others take longer because they're structural. Here's an honest breakdown of what gets fixed first — and why — once we start working together.</p>
+
+    <div class="pain-list">
+
+      <div class="pain-card">
+        <div class="pain-rank">01</div>
+        <div>
+          <div class="pain-problem">Pain Point</div>
+          <div class="pain-title">Your outbound messages get ignored or never opened.</div>
+          <div class="pain-solve">We rebuild your subject lines, connection notes, and opening lines using response-tested frameworks from the Find stage of the FLOW Method — so the first message actually earns a reply.</div>
+        </div>
+        <div class="pain-speed">
+          <div class="speed-badge speed-fast">Fastest fix</div>
+          <div class="speed-time">Live within days</div>
+        </div>
+      </div>
+
+      <div class="pain-card">
+        <div class="pain-rank">02</div>
+        <div>
+          <div class="pain-problem">Pain Point</div>
+          <div class="pain-title">You send one follow-up, then give up.</div>
+          <div class="pain-solve">A structured Day 0–10 follow-up sequence runs automatically in the background, so no warm lead goes cold just because no one remembered to check back in.</div>
+        </div>
+        <div class="pain-speed">
+          <div class="speed-badge speed-fast">Fast fix</div>
+          <div class="speed-time">Week 1</div>
+        </div>
+      </div>
+
+      <div class="pain-card">
+        <div class="pain-rank">03</div>
+        <div>
+          <div class="pain-problem">Pain Point</div>
+          <div class="pain-title">You're not sure who your best-fit prospects even are.</div>
+          <div class="pain-solve">We score every prospect against your ICP before outreach ever starts, so time isn't spent chasing leads that were never going to close.</div>
+        </div>
+        <div class="pain-speed">
+          <div class="speed-badge speed-medium">Medium</div>
+          <div class="speed-time">Weeks 1–2</div>
+        </div>
+      </div>
+
+      <div class="pain-card">
+        <div class="pain-rank">04</div>
+        <div>
+          <div class="pain-problem">Pain Point</div>
+          <div class="pain-title">Your pipeline is feast-or-famine, with no way to predict next month.</div>
+          <div class="pain-solve">The Optimize stage tracks response data weekly and reallocates outreach volume toward what's converting, smoothing out the swings over a full cycle.</div>
+        </div>
+        <div class="pain-speed">
+          <div class="speed-badge speed-medium">Medium</div>
+          <div class="speed-time">Weeks 2–4</div>
+        </div>
+      </div>
+
+      <div class="pain-card">
+        <div class="pain-rank">05</div>
+        <div>
+          <div class="pain-problem">Pain Point</div>
+          <div class="pain-title">Calls get booked, but too many no-show or aren't a real fit.</div>
+          <div class="pain-solve">This is the most structural fix — it depends on tightening ICP criteria and pre-call qualification over multiple cycles, so it takes longer to fully stabilize than message-level fixes.</div>
+        </div>
+        <div class="pain-speed">
+          <div class="speed-badge speed-slow">Longer-term</div>
+          <div class="speed-time">30–60 days</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap">
+    <div class="section-tag">The System</div>
+    <h2 class="section-title">The FLOW Method</h2>
+    <p class="section-sub">Every client runs through the same four-stage process — nothing improvised, nothing guessed.</p>
+
+    <div class="flow-grid">
+      <div class="flow-card">
+        <div class="flow-letter">F</div>
+        <div class="flow-name">Find</div>
+        <div class="flow-desc">Identify and score the right prospects against your ICP before a single message goes out.</div>
+      </div>
+      <div class="flow-card">
+        <div class="flow-letter">L</div>
+        <div class="flow-name">Launch</div>
+        <div class="flow-desc">Deploy a rapport-first outreach sequence — not a hard pitch — across connection notes and follow-ups.</div>
+      </div>
+      <div class="flow-card">
+        <div class="flow-letter">O</div>
+        <div class="flow-name">Optimize</div>
+        <div class="flow-desc">Review real response data weekly and adjust messaging, timing, and targeting accordingly.</div>
+      </div>
+      <div class="flow-card">
+        <div class="flow-letter">W</div>
+        <div class="flow-name">Win</div>
+        <div class="flow-desc">The call lands on your calendar, qualified and ready — you show up and close.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="guarantee">
+  <div class="wrap">
+    <div class="guarantee-box">
+      <div>
+        <h3>5–8 extra calls in 30 days, or we keep working for free.</h3>
+        <p>You're not paying for activity or effort — you're paying for calls on your calendar. If we don't hit the number in your first 30 days, we keep working at no additional cost until we do.</p>
+      </div>
+      <div class="guarantee-num">
+        <div class="big">30</div>
+        <div class="cap">Day Guarantee Window</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-tag">What to Expect</div>
+    <h2 class="section-title">How this actually runs, day to day.</h2>
+    <p class="section-sub">No case studies published yet — we're upfront about that. Here's what you get instead: full visibility into a system that's built to be checked, not taken on faith.</p>
+
+    <div class="trust-grid">
+      <div class="trust-card">
+        <div class="trust-title">48-Hour Response Time</div>
+        <div class="trust-desc">Every message, question, or concern gets a reply within two business days — no chasing required.</div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-title">Weekly Reporting</div>
+        <div class="trust-desc">A straightforward weekly breakdown of outreach volume, response rate, and calls booked — no vanity metrics.</div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-title">Guarantee-Backed</div>
+        <div class="trust-desc">The 5–8 calls guarantee isn't a headline — it's the actual standard your account is held to every month.</div>
+      </div>
+    </div>
+
+    <div class="founding-note">
+      <strong>Currently onboarding a small number of founding clients</strong> as the results library is built out — early clients get closer attention, faster turnaround, and founder-stage pricing that won't be available once case studies go public.
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="final-cta" style="border-top:1px solid var(--border);">
+  <div class="wrap">
+    <h2>Stop guessing whether outbound will work this month.</h2>
+    <p>Book a free 20-minute pipeline audit — leave with a clear read on what's broken and what to fix first, whether or not we ever work together.</p>
+    <a href="#" class="btn-primary">Book Your Free Pipeline Audit</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    PipelineForge — AI-Powered Outbound Systems for SaaS Founders &amp; Consultants
+  </div>
+</footer>
+
+</body>
+</html>
